@@ -82,7 +82,7 @@ def main():
     for d, _, files in os.walk(out):
         for n in files:
             p = os.path.join(d, n)
-            if n.endswith(".cmake") and os.path.islink(p):
+            if n.endswith(".cmake") and os.path.islink(p) and os.path.exists(p):
                 data = open(p, "rb").read()
                 os.remove(p)
                 open(p, "wb").write(data)

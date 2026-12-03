@@ -15,9 +15,11 @@
 pkg:
 let
   outputs = pkg.outputs or [ "out" ];
+  first = lib.head outputs;
   # Same name as the original, so self-references keep their length and can
-  # be rewritten inside binaries.
-  name = builtins.unsafeDiscardStringContext (lib.substring 33 (-1) (baseNameOf pkg.outPath));
+  # be rewritten inside binaries. Strip `-${first}` when `out` isn't first.
+  rawName = builtins.unsafeDiscardStringContext (lib.substring 33 (-1) (baseNameOf pkg.outPath));
+  name = if first == "out" then rawName else lib.removeSuffix "-${first}" rawName;
   graphs = map (o: "graph-${o}") outputs;
   config = {
     graphs = graphs;

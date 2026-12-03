@@ -172,8 +172,10 @@ in
             -B${glibc}/lib
             -L${glibc}/lib
             -L${lib.getLib gcc}/lib
+            --start-no-unused-arguments
             -Wl,-rpath,${glibc}/lib:${lib.getLib gcc}/lib
             -Wl,--dynamic-linker=$(cat $NIX_CC/nix-support/dynamic-linker)
+            --end-no-unused-arguments
             EOF
           '';
       };

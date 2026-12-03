@@ -31,7 +31,7 @@ let
     kind: file:
     let
       dir = dirOf file;
-      text = lib.replaceStrings [ "\\\n" ] [ "" ] (builtins.readFile file);
+      text = lib.replaceStrings [ "\\\n" ] [ "" ] (lib.replaceStrings [ "\r\n" ] [ "\n" ] (builtins.readFile file));
       lines = lib.filter (l: l != "") (map stripComment (lib.splitString "\n" text));
       one =
         line:

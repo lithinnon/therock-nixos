@@ -38,13 +38,9 @@ touch .gitignore
 while read -r line; do grep -qxF "$line" .gitignore || echo "$line" >> .gitignore; done < "$t/.gitignore"
 
 # flakes only see files git tracks
-if [ -n "$fresh" ]; then
-  git add --intent-to-add .
-else
-  own=(flake.nix .envrc .gitignore)
-  for f in pyproject.toml requirements*.txt constraints*.txt; do [ -e "$f" ] && own+=("$f"); done
-  git add --intent-to-add "${own[@]}"
-fi
+own=(flake.nix .envrc .gitignore)
+for f in pyproject.toml requirements*.txt constraints*.txt; do [ -e "$f" ] && own+=("$f"); done
+git add --intent-to-add "${own[@]}"
 nix flake lock
 git add --intent-to-add flake.lock
 nix run .#lock

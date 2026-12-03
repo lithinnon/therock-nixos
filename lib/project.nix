@@ -85,6 +85,10 @@ let
       echo "therock: no AMD GPU found; set THEROCK_GFX or pick one: ${toString ready}" >&2
       exit 1
     fi
+    if [ "$(echo "$set" | tr + '\n' | wc -l)" -gt 3 ]; then
+      echo "therock: at most 3 GPU targets per set (got $set); set THEROCK_GFX or use .#all" >&2
+      exit 1
+    fi
     for t in $(echo "$set" | tr + ' '); do
       case " ${toString ready} " in *" $t "*) ;; *)
         echo "therock: TheRock ${version} has no $t in therock-nixos (ready: ${toString ready})" >&2

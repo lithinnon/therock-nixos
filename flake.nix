@@ -165,13 +165,22 @@
             fakeIndirect = pkgs.runCommand "indirect-1.0" { } ''
               mkdir $out; echo ${pkgs.writeText "libfoo-1.0" "${fakeRocm}"} > $out/ref
             '';
+            fakeMulti = pkgs.runCommandCC "multi-app-1.0" { outputs = [ "bin" "out" ]; } ''
+              mkdir -p $bin/bin $out
+              echo 'int main(void) { return 0; }' > m.c
+              $CC m.c -o $bin/bin/app -Wl,-rpath,${fakeRocm}/lib
+              echo ok > $out/marker
+            '';
             relinked = r.relink fakeApp;
+            relinkedMulti = r.relink fakeMulti;
           in
           {
             # The module: diagnostics only; the system build checks for other ROCms.
             nixos-module =
               let
-                sys = mkSystem { };
+                sys = mkSystem {
+                  environment.systemPackages = [ (pkgs.runCommand "half-2.2.0" { } "mkdir $out") ];
+                };
                 path = sys.config.system.path;
               in
               pkgs.runCommand "therock-nixos-module" { } ''
@@ -218,6 +227,8 @@
                   grep -q 'exec "${relinked}/bin/.app-unwrapped"' ${relinked}/bin/app # self
                   test "$(readlink ${relinked}/libhip)" = ${r.runtime}/lib/libamdhip64.so.7
                   ${relinked}/bin/app
+                  ${relinkedMulti.bin}/bin/app
+                  test -f ${relinkedMulti.out}/marker
                   grep -q 'libfoo-1.0 depends on another ROCm' $indirect/testBuildFailure.log
                   touch $out
                 '';
@@ -359,6 +370,13 @@
               pkgs.runCommand "therock-pip-project" { } ''
                 HOME=$TMPDIR ${venv}/bin/python -c "import torch, numpy, packaging; assert torch.version.hip; print(torch.__version__)"
                 touch $out
+              '';
+
+            # hipcc -c -Werror: rocm.cfg linker flags must not trigger -Wunused-command-line-argument.
+            hipcc-compile-werror =
+              pkgs.runCommand "therock-hipcc-compile-werror" { } ''
+                echo 'int f(int x) { return x + 1; }' > f.cpp
+                ${r.sdk}/lib/llvm/bin/clang++ -c -Werror f.cpp -o $out
               '';
 
             # templates/hip (hipProject) builds against the SDK, links only the runtime.

@@ -104,7 +104,7 @@ let
     a=$out/${sp}/_therock_aotriton
     mkdir -p $a/aotriton.images
     for f in ${final.torch}/${sp}/torch/lib/libaotriton_v2.so.*; do
-      [ -L "$f" ] || cp "$f" $a/
+      if [ -e "$f" ] && [ ! -L "$f" ]; then cp "$f" $a/; fi
     done
     ${lib.concatMapStrings (d: "ln -s ${d}/* $a/aotriton.images/\n") (
       lib.unique (lib.concatMap imagesFor gfx)
@@ -233,7 +233,7 @@ in
       # Built against the SDK, run against the runtime (keeps devel's 3.3 GB out
       # of venvs); the build env's path is only in pybind11's __FILE__ strings.
       core=$out/${sp}/aiter/jit/module_aiter_core.so
-      patchelf --set-rpath ${runtime}/lib:${lib.getLib pkgs.stdenv.cc.cc}/lib $core
+      patchelf --set-rpath ${runtime}/lib:${final.torch}/${sp}/torch/lib:${lib.getLib pkgs.stdenv.cc.cc}/lib $core
       remove-references-to -t ${aiterBuildEnv} $core
       # Its read-only dir is copied to ~/.aiter/jit for later JIT builds; make
       # that copy writable (copytree keeps the store's modes).

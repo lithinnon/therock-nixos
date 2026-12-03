@@ -176,7 +176,9 @@ let
           pkgs.gawk
         ]
       }:$PATH UV_PYTHON=${python.interpreter} UV_PYTHON_DOWNLOADS=never
-      lock=${baseNameOf lockFile}
+      d=$PWD; while [ "$d" != / ] && [ ! -e "$d/flake.nix" ]; do d=$(dirname "$d"); done
+      [ -e "$d/flake.nix" ] && root=$d || root=$PWD
+      lock="$root/${baseNameOf lockFile}"
       ${
         if isUv then
           ''uv lock "$@" || exit''

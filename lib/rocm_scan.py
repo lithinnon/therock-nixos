@@ -20,7 +20,7 @@ NAMES = re.compile(
     r"|rocm-[a-z0-9-]+|rocprofiler[a-z0-9-]*|roctracer|rocminfo|rocm_smi"
     r"|rocblas|rocsolver|rocsparse|rocfft|rocrand|rocprim|rocthrust|rocwmma"
     r"|rocalution|rccl|miopen|miopengemm|migraphx|mivisionx|composable_kernel"
-    r"|amdsmi|aotriton|rpp|half)(-[0-9].*)?$"
+    r"|amdsmi|aotriton|rpp)(-[0-9].*)?$"
     r"|-rocm(-lib|-dev)?$"  # llvm-22.0.0-rocm, compiler-rt-libc-22.0.0-rocm, ...
 )
 MARKERS = ("lib/libamdhip64.so*", "lib/libhsa-runtime64.so*", "bin/hipcc")
