@@ -275,6 +275,11 @@ in
     old: linkAgainst (rocmLibs ++ [ "${final.torch}/${sp}/torch/lib" ]) old
   );
 }
+// lib.optionalAttrs (prev ? torchaudio) {
+  torchaudio = prev.torchaudio.overrideAttrs (
+    old: linkAgainst (rocmLibs ++ [ "${final.torch}/${sp}/torch/lib" ]) old
+  );
+}
 // lib.genAttrs (lib.filter (lib.hasPrefix "rocm-sdk-device-") devicePackages) (
   name: placeholder name (dist (lib.replaceStrings [ "-" ] [ "_" ] name))
 )

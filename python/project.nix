@@ -101,7 +101,7 @@ let
   # AMD's builds, and what only they need (rocm-sdk-*, device kernels, ...).
   swapped =
     n:
-    builtins.match "torch|torchvision|triton|rocm|rocm-bootstrap|rocm-sdk-.*|amd-torch(vision)?-device-.*" n
+    builtins.match "torch|torchvision|torchaudio|triton|rocm|rocm-bootstrap|rocm-sdk-.*|amd-torch(vision)?-device-.*" n
     != null;
   stackOverlay = stack.mkPyprojectOverlay { inherit sourcePreference; };
   swap = final: prev: lib.filterAttrs (n: _: swapped n || !(prev ? ${n})) (stackOverlay final prev);

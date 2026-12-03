@@ -7,8 +7,9 @@ version = "0"
 requires-python = "==3.14.*"
 dependencies = [
   "torch==2.15.*",
-  # AMD's torchvision wheels don't pin torch; keep these two in step.
+  # AMD's torchvision/torchaudio wheels don't pin torch; keep these in step.
   "torchvision>=0.29.2,<0.30",
+  "torchaudio>=2.11,<2.12",
 ]
 
 [tool.uv]

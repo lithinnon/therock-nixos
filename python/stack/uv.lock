@@ -1048,6 +1048,7 @@ version = "0"
 source = { virtual = "." }
 dependencies = [
     { name = "torch" },
+    { name = "torchaudio" },
     { name = "torchvision" },
 ]
 
@@ -1181,6 +1182,7 @@ requires-dist = [
     { name = "torch", extras = ["device-gfx90a"], marker = "extra == 'gfx90a'" },
     { name = "torch", extras = ["device-gfx942"], marker = "extra == 'gfx942'" },
     { name = "torch", extras = ["device-gfx950"], marker = "extra == 'gfx950'" },
+    { name = "torchaudio", specifier = ">=2.11,<2.12" },
     { name = "torchvision", specifier = ">=0.29.2,<0.30" },
     { name = "torchvision", extras = ["device-gfx1010"], marker = "extra == 'gfx1010'" },
     { name = "torchvision", extras = ["device-gfx1011"], marker = "extra == 'gfx1011'" },
@@ -1315,6 +1317,17 @@ device-gfx942 = [
 ]
 device-gfx950 = [
     { name = "amd-torch-device-gfx950" },
+]
+
+[[package]]
+name = "torchaudio"
+version = "2.11.1+rocm10.2.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
+dependencies = [
+    { name = "torch" },
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torchaudio/torchaudio-2.11.1%2Brocm10.2.0-py3-none-linux_x86_64.whl", hash = "sha256:5dd6d93d24b16f3463e70e5e9b8f6425019f603f8a140dba2503ce63473afd5c" },
 ]
 
 [[package]]

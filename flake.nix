@@ -325,7 +325,7 @@
                   if [ -z "$t1" ] || [ "$t1" != "$t2" ]; then
                     echo "torch differs between GPU sets: $t1 / $t2" >&2; exit 1
                   fi
-                  HOME=$TMPDIR ${one}/bin/python -c "import torch, torchvision; assert torch.version.hip; print(torch.__version__, torchvision.__version__)"
+                  HOME=$TMPDIR ${one}/bin/python -c "import torch, torchvision, torchaudio; assert torch.version.hip; print(torch.__version__, torchvision.__version__, torchaudio.__version__)"
                   touch $out
                 '';
 
